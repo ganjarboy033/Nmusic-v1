@@ -25,12 +25,12 @@ jobs:
 
       - name: Set up Android command-line tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses >/dev/null || true
 
-      # Pass each SDK package as a separate quoted argument. A semicolon-list
-      # in the setup-android `packages` input is parsed as ONE invalid package.
       - name: Install Android SDK, NDK and CMake
         run: |
           sdkmanager --install \
